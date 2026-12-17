@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kwestionariusz stylów przywiązania</title>
+<meta name="claude:search" content="Interaktywny kwestionariusz stylów przywiązania w związku: 24 stwierdzenia ocenianych w skali 1–7, po jednym na ekranie. Na początku wybiera się formę gramatyczną i płeć partnera, a na końcu strona sama liczy wynik dla stylu bezpiecznego, lękowo-ambiwalentnego i unikowego, z opisem i podsumowaniem. Psychologiczny quiz samoopisowy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#10161a);--card:light-dark(#fff,#18222a);--ink:light-dark(#1b2430,#e8edf1);--mute:light-dark(#5d6874,#9aa7b3);--line:light-dark(#dfe3e6,#2a3743);--main:light-dark(#24524a,#6fbfa9);--band:light-dark(#24524a,#16302b);--sec:#2f8f73;--anx:#c4702f;--avo:#4a6fb0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--anx);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#f3f7f5;padding:34px 0 30px}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+header p{margin:10px 0 0;max-width:60ch;opacity:.85}
+</style>
+<header><div class="wrap"><h1>Kwestionariusz stylów przywiązania</h1><p>24 stwierdzenia o tym, jak przeżywasz bliskość w związku. Wypełnienie zajmuje około 5 minut, a wynik pojawi się od razu na końcu.</p></div></header>
+
+<style>
+main{padding:28px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.lbl{font-weight:700;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.opt{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:14px;text-align:left;min-height:56px}
+.opt small{display:block;color:var(--mute);font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--main);background:color-mix(in srgb,var(--main) 10%,transparent)}
+.go{background:var(--main);color:light-dark(#fff,#0f1a17);border:0;border-radius:12px;padding:14px 26px;font-weight:700;font-size:17px;min-height:48px}
+.go:disabled{opacity:.4;cursor:default}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+</style>
+<main class="wrap">
+<section id="start" class="card">
+<p class="lbl">Jak mamy się do Ciebie zwracać?</p>
+<div class="opts" data-k="self">
+<button class="opt" data-v="f" aria-pressed="false">Forma żeńska<small>np. „jestem zdenerwowana”</small></button>
+<button class="opt" data-v="m" aria-pressed="false">Forma męska<small>np. „jestem zdenerwowany”</small></button>
+</div>
+<p class="lbl">Kto jest Twoją osobą partnerską?</p>
+<div class="opts" data-k="part">
+<button class="opt" data-v="M" aria-pressed="false">Partner<small>„mój partner”</small></button>
+<button class="opt" data-v="F" aria-pressed="false">Partnerka<small>„moja partnerka”</small></button>
+</div>
+<button class="go" id="begin" disabled>Rozpocznij</button>
+<p class="note">Jeśli nie jesteś teraz w związku, myśl o ostatniej relacji albo o tym, jak zwykle czujesz się w bliskich związkach. Nie ma dobrych ani złych odpowiedzi.</p>
+</section>
+
+<style>
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--main);width:0;transition:width .3s}
+.count{color:var(--mute);font-size:14px;margin-bottom:18px}
+.stmt{font-family:Outfit,sans-serif;font-weight:500;font-size:clamp(21px,3.6vw,28px);line-height:1.3;min-height:3.9em;margin:0 0 24px}
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.sc{aspect-ratio:1;max-height:64px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:18px;transition:transform .1s}
+.sc:hover{border-color:var(--main)}
+.sc[aria-pressed=true]{background:var(--main);border-color:var(--main);color:light-dark(#fff,#0f1a17);transform:scale(1.06)}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin-top:8px}
+.ends span:last-child{text-align:right}
+.nav{display:flex;justify-content:space-between;margin-top:26px}
+.back{background:none;border:0;color:var(--mute);padding:10px 0;min-height:44px}
+.back:disabled{visibility:hidden}
+.hint{font-size:13px;color:var(--mute);align-self:center}
+@media(max-width:480px){.scale{gap:5px}.sc{font-size:16px}.hint{display:none}}
+</style>
+<section id="quiz" class="card hidden">
+<div class="bar"><i id="prog"></i></div>
+<div class="count" id="count"></div>
+<p class="stmt" id="stmt"></p>
+<div class="scale" id="scale"></div>
+<div class="ends"><span>zdecydowanie się nie zgadzam</span><span>zdecydowanie się zgadzam</span></div>
+<div class="nav"><button class="back" id="back">← Poprzednie</button><span class="hint">Możesz też użyć klawiszy 1–7</span></div>
+</section>
+
+<style>
+#result h2{font-size:clamp(26px,4.5vw,38px);margin:6px 0 12px}
+.kick{color:var(--mute);font-size:14px;margin:0}
+.lead{font-size:17px;margin:0 0 24px}
+.rows{display:grid;gap:14px;margin-bottom:28px}
+.row .top{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-bottom:5px}
+.row .top span:last-child{font-weight:500;color:var(--mute);white-space:nowrap}
+.track{height:14px;border-radius:8px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;border-radius:8px}
+.desc{border-left:5px solid;padding:4px 0 4px 14px;margin:18px 0}
+.desc h3{font-size:19px;margin-bottom:4px}
+.desc p{margin:0}
+.desc.dom{background:color-mix(in srgb,var(--c) 9%,transparent);padding:14px 16px;border-radius:0 10px 10px 0}
+.sum{background:var(--band);color:#f3f7f5;border-radius:14px;padding:20px 22px;margin:26px 0}
+.sum h3{font-size:20px;margin-bottom:8px}
+.sum p{margin:0 0 8px}.sum p:last-child{margin:0}
+.again{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{background:transparent;color:var(--main);border:2px solid var(--main);border-radius:12px;padding:12px 22px;font-weight:700;min-height:48px}
+</style>
+<section id="result" class="card hidden"></section>
+</main>
+
+<script>
+{
+const P={M:{gen:'partnera',ins:'partnerem',nom:'partner',dat:'partnerowi',loc:'partnerze',acc:'partnera',moj:'mój',mojG:'mojego',mojI:'moim',mojD:'mojemu',mojL:'moim',mojA:'mojego',go:'go',on:'on',niego:'niego',chc:'chciał',dost:'dostępny'},
+F:{gen:'partnerki',ins:'partnerką',nom:'partnerka',dat:'partnerce',loc:'partnerce',acc:'partnerkę',moj:'moja',mojG:'mojej',mojI:'moją',mojD:'mojej',mojL:'mojej',mojA:'moją',go:'ją',on:'ona',niego:'nią',chc:'chciała',dost:'dostępna'}};
+const S={f:{czul:'czułą',nerw:'nerwowa',zden:'zdenerwowana'},m:{czul:'czułym',nerw:'nerwowy',zden:'zdenerwowany'}};
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const Q=[
+(p,s)=>`Łatwo jest mi być ${s.czul} w stosunku do ${p.gen}.`,
+(p,s)=>`Często martwię się, że ${p.moj} ${p.nom} nie będzie ${p.chc} ze mną być.`,
+(p)=>`Jest mi trudno otworzyć się przed ${p.ins}.`,
+(p)=>`Bliskość z ${p.ins} jest dla mnie przyjemna i łatwa.`,
+(p)=>`Bardzo denerwuje mnie, gdy nie dostaję wystarczająco dużo czułości i wsparcia od ${p.mojG} ${p.gen}.`,
+(p)=>`Nie czuję się dobrze, gdy ${p.nom} stara się być bardzo blisko mnie.`,
+(p)=>`Dobrze się czuję, polegając na ${p.mojL} ${p.loc}.`,
+(p)=>`Często się martwię, że ${p.moj} ${p.nom} tak naprawdę wcale mnie nie kocha.`,
+(p)=>`Moja potrzeba, by być blisko ${p.gen}, często ${p.go} odstrasza.`,
+(p)=>`Zazwyczaj dyskutuję o moich problemach i troskach z ${p.mojI} ${p.ins}.`,
+(p)=>`Boję się, że stracę miłość ${p.mojG} ${p.gen}.`,
+(p,s)=>`Staję się ${s.nerw}, gdy ${p.nom} zbliża się do mnie za bardzo.`,
+(p)=>`Zbliżenie do ${p.gen} nie sprawia mi trudności.`,
+(p)=>`Kiedy okazuję uczucia ${p.dat}, to boję się, że ${p.on} nie czuje tego samego do mnie.`,
+(p)=>`Wolę ukryć przed ${p.ins} to, co naprawdę czuję.`,
+(p)=>`Mówię o wszystkim ${p.mojD} ${p.dat}.`,
+(p)=>`Często marzę o tym, by uczucia, jakimi darzę ${p.mojA} ${p.acc}, były w pełni przez ${p.niego} odwzajemnione.`,
+(p)=>`Wolę nie być zbyt blisko ${p.mojG} ${p.gen}.`,
+(p)=>`Bezpiecznie się czuję, dzieląc się swoimi myślami i uczuciami z ${p.ins}.`,
+(p)=>`Dużo i często martwię się o swój związek z ${p.ins}.`,
+(p,s)=>`${cap(p.moj)} ${p.nom} dostrzega mnie jedynie wtedy, kiedy jestem ${s.zden}.`,
+(p)=>`${cap(p.moj)} ${p.nom} naprawdę rozumie mnie i moje potrzeby.`,
+(p)=>`Kiedy nie widzę ${p.mojG} ${p.gen}, to boję się, że może zainteresować się kimś innym.`,
+(p)=>`Trudno mi sobie pozwolić na to, by w pełni polegać na ${p.loc}.`];
+const ST=[
+{k:'sec',n:'Styl bezpieczny',c:'var(--sec)',items:[1,4,7,10,13,16,19,22],
+ d:p=>`Charakteryzuje osobę z wysokim poziomem satysfakcji z bycia w związku. Wynika z przekonania, że ${p.nom} jest ${p.dost} w trudnych chwilach jako źródło wsparcia i pomocy. Partnerzy nie odczuwają oporu ani barier w komunikacji, swobodnie okazują sobie uczucia, a wzajemna zależność nie jest krępująca.`,
+ s:`Bliskość jest dla Ciebie raczej źródłem oparcia niż zagrożenia. Potrafisz prosić o wsparcie i je przyjmować, a jednocześnie zachowujesz poczucie własnej odrębności.`,
+ t:`Warto pielęgnować to, co już działa: otwarte rozmowy, okazywanie uczuć i zaufanie w trudniejszych momentach.`},
+{k:'anx',n:'Styl lękowo-ambiwalentny',c:'var(--anx)',items:[2,5,8,11,14,17,20,23],
+ d:p=>`Charakteryzuje osobę niespokojną o trwałość związku lub uczucia ${p.gen} – stale czujną i martwiącą się o relację. Przeżywa ją ambiwalentnie: jako źródło niepokoju, wzmożonych oczekiwań wobec zachowań ${p.gen} lub obniżonego poczucia bezpieczeństwa.`,
+ s:`Związek jest dla Ciebie bardzo ważny, ale często towarzyszy mu niepokój o to, czy uczucie jest odwzajemnione i czy relacja przetrwa. Łatwo wtedy o czujne wypatrywanie sygnałów odrzucenia.`,
+ t:`Pomocne może być nazywanie swoich potrzeb wprost zamiast sprawdzania drugiej strony oraz szukanie poczucia bezpieczeństwa także poza związkiem – w sobie, przyjaźniach i własnych sprawach.`},
+{k:'avo',n:'Styl unikowy',c:'var(--avo)',items:[3,6,9,12,15,18,21,24],
+ d:p=>`Charakteryzuje osobę mało zainteresowaną bliskim kontaktem z ${p.ins}, unikającą bliskości. Odczuwa dyskomfort, gdy ${p.nom} okazuje jej uczucia i potrzebę zbliżenia. Buduje wyraźne granice i role, które ściśle kontroluje w związku. Wystrzega się spontaniczności i otwartej komunikacji.`,
+ s:`Cenisz niezależność i kontrolę, a duża bliskość bywa dla Ciebie raczej obciążająca niż kojąca. W trudnych chwilach częściej liczysz na siebie niż na drugą osobę.`,
+ t:`Warto przyglądać się momentom, w których pojawia się chęć wycofania, i próbować dzielić się choć częścią tego, co czujesz – małymi krokami.`}];
+const lvl=x=>x/8<=3?'niski':x/8<5?'umiarkowany':'wysoki';
+
+let st={self:null,part:null,i:0,a:Array(24).fill(0),view:'start'};
+const $=id=>document.getElementById(id);
+const scale=$('scale');
+scale.innerHTML=[1,2,3,4,5,6,7].map(v=>`<button class="sc" data-v="${v}" aria-pressed="false" aria-label="${v}">${v}</button>`).join('');
+
+function show(){
+ ['start','quiz','result'].forEach(v=>$(v).classList.toggle('hidden',st.view!==v));
+ document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',st[g.dataset.k]===b.dataset.v)));
+ $('begin').disabled=!(st.self&&st.part);
+ if(st.view==='quiz')q();
+ if(st.view==='result')res();
+ try{window.claude?.hot?.snapshot(()=>st)}catch(e){}
+}
+function q(){
+ const p=P[st.part],s=S[st.self];
+ $('stmt').textContent=Q[st.i](p,s);
+ $('count').textContent=`Stwierdzenie ${st.i+1} z 24`;
+ $('prog').style.width=(st.i/24*100)+'%';
+ scale.querySelectorAll('.sc').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st.a[st.i]));
+ $('back').disabled=st.i===0;
+}
+let lock=false;
+function pick(v){
+ if(lock)return;st.a[st.i]=v;q();lock=true;
+ setTimeout(()=>{lock=false;if(st.i<23)st.i++;else st.view='result';show();},260);
+}
+function res(){
+ const p=P[st.part];
+ const r=ST.map(x=>({...x,sum:x.items.reduce((a,n)=>a+st.a[n-1],0)}));
+ const sorted=[...r].sort((a,b)=>b.sum-a.sum);
+ const top=sorted[0],second=sorted[1];
+ const mixed=top.sum-second.sum<=2;
+ const head=mixed?`Profil mieszany: ${top.n.toLowerCase().replace('styl ','')} i ${second.n.toLowerCase().replace('styl ','')}`:`Twój dominujący styl: ${top.n.replace('Styl ','')}`;
+ const lead=mixed?`Wyniki dwóch stylów są bardzo zbliżone (${top.sum} i ${second.sum} pkt), więc Twój sposób bycia w związku łączy cechy obu.`:`Najwięcej punktów uzyskałeś/aś w skali „${top.n.toLowerCase()}” – ${top.sum} na 56 możliwych.`;
+ const leadTxt=st.self==='f'?lead.replace('uzyskałeś/aś','uzyskałaś'):lead.replace('uzyskałeś/aś','uzyskałeś');
+ const bars=r.map(x=>`<div class="row"><div class="top"><span style="color:${x.c}">${x.n}</span><span>${x.sum} / 56 · poziom ${lvl(x.sum)}</span></div><div class="track"><i style="width:${x.sum/56*100}%;background:${x.c}"></i></div></div>`).join('');
+ const desc=sorted.map(x=>`<div class="desc${(x===top||(mixed&&x===second))?' dom':''}" style="border-color:${x.c};--c:${x.c}"><h3 style="color:${x.c}">${x.n}</h3><p>${x.d(p)}</p></div>`).join('');
+ const others=r.filter(x=>x!==top&&!(mixed&&x===second)).map(x=>`${x.n.toLowerCase()} – poziom ${lvl(x.sum)}`).join('; ');
+ const sumTxt=(mixed?[top,second]:[top]).map(x=>`<p>${x.s}</p><p><b>Na co warto zwrócić uwagę:</b> ${x.t}</p>`).join('');
+ $('result').innerHTML=`<p class="kick">Twój wynik</p><h2>${head}</h2><p class="lead">${leadTxt}</p>
+ <div class="rows">${bars}</div>
+ <div class="sum"><h3>Podsumowanie</h3>${sumTxt}<p>Pozostałe skale: ${others}.</p></div>
+ <h3 style="font-size:22px;margin-top:8px">Opis stylów</h3>${desc}
+ <p class="note">Kwestionariusz jest narzędziem samoopisowym i służy autorefleksji – nie jest diagnozą. Styl przywiązania może się zmieniać w zależności od relacji i etapu życia.</p>
+ <div class="again"><button class="go" id="again">Wypełnij ponownie</button><button class="ghost" id="review">Wróć do odpowiedzi</button></div>`;
+ $('prog').style.width='100%';
+ $('again').onclick=()=>{st={self:st.self,part:st.part,i:0,a:Array(24).fill(0),view:'start'};show();scrollTo(0,0)};
+ $('review').onclick=()=>{st.view='quiz';st.i=23;show()};
+}
+document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;st[g.dataset.k]=b.dataset.v;show()}));
+$('begin').onclick=()=>{st.view='quiz';st.i=0;show()};
+scale.addEventListener('click',e=>{const b=e.target.closest('.sc');if(b)pick(+b.dataset.v)});
+$('back').onclick=()=>{if(st.i>0){st.i--;show()}};
+addEventListener('keydown',e=>{if(st.view!=='quiz')return;const n=+e.key;if(n>=1&&n<=7)pick(n);if(e.key==='ArrowLeft'&&st.i>0){st.i--;show()}if(e.key==='ArrowRight'&&st.a[st.i]&&st.i<23){st.i++;show()}});
+const start=d=>{if(d&&d.a&&d.a.length===24)st=d;show()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
